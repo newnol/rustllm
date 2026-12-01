@@ -48,5 +48,4 @@ router_settings:
   routing_strategy: latency-based
 
 general_settings:
-  master_key: sk-master-1234
   key_store_path: ./keys.json

@@ -1,4 +1,4 @@
-use rustllm_proxy::build_app;
+use rustllm_proxy::{build_app, validate_master_key_for_bind};
 use std::net::SocketAddr;
 
 #[tokio::main]
@@ -46,6 +46,13 @@ async fn main() {
             std::process::exit(1);
         }
     };
+
+    if let Err(message) =
+        validate_master_key_for_bind(host, state.keys.master_key().map(String::as_str))
+    {
+        eprintln!("{message}");
+        std::process::exit(1);
+    }
 
     let models = state.router.model_names();
     tracing::info!(

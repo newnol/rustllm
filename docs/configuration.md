@@ -119,7 +119,6 @@ router_settings:
 
 ```yaml
 general_settings:
-  master_key: sk-master-...   # full-access admin key
   key_store_path: ./keys.json # persist virtual keys + spend across restarts
   database_url: ""             # accepted, not yet used
 ```
@@ -138,5 +137,9 @@ Postgres backend lands.
 
 | Variable | Overrides |
 |---|---|
-| `LITELLM_MASTER_KEY` | `general_settings.master_key` when unset in YAML |
+| `RUSTLLM_MASTER_KEY` | `general_settings.master_key` (preferred) |
+| `LITELLM_MASTER_KEY` | `general_settings.master_key` when `RUSTLLM_MASTER_KEY` is unset |
 | `OPENAI_BASE_URL` | default OpenAI api_base |
+
+Non-loopback binds require a non-placeholder master key of at least 32
+characters. Generate a random value instead of committing one to YAML.

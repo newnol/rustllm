@@ -7,10 +7,11 @@ A Rust rewrite of the core of [BerriAI/litellm](https://github.com/BerriAI/litel
 ```bash
 cargo build --release
 export OPENAI_API_KEY=sk-...
+export RUSTLLM_MASTER_KEY="$(openssl rand -hex 32)"
 cargo run --release -p server -- --config config.yaml --port 4000
 
 curl http://127.0.0.1:4000/v1/chat/completions \
-  -H "Authorization: Bearer sk-master-1234" \
+  -H "Authorization: Bearer $RUSTLLM_MASTER_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "gpt-4o", "messages": [{"role": "user", "content": "hello"}]}'
 ```
