@@ -13,9 +13,10 @@ as an unprivileged user.
 ## Quick start
 
 ```bash
+export RUSTLLM_MASTER_KEY="$(openssl rand -hex 32)"
 docker run -d --name rustllm \
   -p 4000:4000 \
-  -e RUSTLLM_MASTER_KEY=sk-master-change-me \
+  -e RUSTLLM_MASTER_KEY \
   -v $(pwd)/config.yaml:/app/config.yaml:ro \
   ghcr.io/bthomeparsec-ux/rustllm:latest
 ```
@@ -24,7 +25,7 @@ Then:
 
 ```bash
 curl http://localhost:4000/health/readiness
-curl -H "Authorization: Bearer sk-master-change-me" http://localhost:4000/v1/models
+curl -H "Authorization: Bearer $RUSTLLM_MASTER_KEY" http://localhost:4000/v1/models
 # admin dashboard
 open http://localhost:4000/ui
 ```
@@ -34,7 +35,7 @@ open http://localhost:4000/ui
 A ready `docker-compose.yml` sits in the repo root:
 
 ```bash
-export RUSTLLM_MASTER_KEY=sk-master-change-me
+export RUSTLLM_MASTER_KEY="$(openssl rand -hex 32)"
 export OPENAI_API_KEY=sk-...
 docker compose up -d
 ```
@@ -46,7 +47,9 @@ persists virtual keys/spend in the `rustllm-data` volume.
 
 ```bash
 docker build -t rustllm:local .
-docker run --rm -p 4000:4000 -v $(pwd)/config.yaml:/app/config.yaml:ro rustllm:local
+export RUSTLLM_MASTER_KEY="$(openssl rand -hex 32)"
+docker run --rm -p 4000:4000 -e RUSTLLM_MASTER_KEY \
+  -v $(pwd)/config.yaml:/app/config.yaml:ro rustllm:local
 ```
 
 The build needs no Node — the dashboard's TypeScript bundle is committed at
@@ -56,7 +59,7 @@ The build needs no Node — the dashboard's TypeScript bundle is committed at
 
 | Env | Meaning | Default |
 |---|---|---|
-| `RUSTLLM_MASTER_KEY` | master key if config has none | – |
+| `RUSTLLM_MASTER_KEY` | master key; overrides config and is required for remote binds | – |
 | `RUSTLLM_CONFIG_FILE_PATH` | config file path | `/app/config.yaml` |
 | `RUSTLLM_HOST` / `RUSTLLM_PORT` | bind address | `0.0.0.0` / `4000` |
 | `OPENAI_API_KEY` etc. | provider keys resolved by `api_key_env` | – |

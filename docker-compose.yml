@@ -7,7 +7,7 @@ services:
     ports:
       - "4000:4000"
     environment:
-      RUSTLLM_MASTER_KEY: ${RUSTLLM_MASTER_KEY:-sk-master-change-me}
+      RUSTLLM_MASTER_KEY: "${RUSTLLM_MASTER_KEY:?Set RUSTLLM_MASTER_KEY to a random value of at least 32 characters}"
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

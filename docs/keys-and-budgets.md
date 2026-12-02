@@ -4,7 +4,7 @@
 
 | Key | Powers |
 |---|---|
-| **Master key** (`general_settings.master_key` or `LITELLM_MASTER_KEY`) | full access + key management endpoints (`/key/generate`, `/key/info`, `/key/block`, `/global/spend`) |
+| **Master key** (`RUSTLLM_MASTER_KEY`, legacy `LITELLM_MASTER_KEY`, or `general_settings.master_key`) | full access + key management endpoints (`/key/generate`, `/key/info`, `/key/block`, `/global/spend`) |
 | **Virtual key** (generated via `/key/generate`) | model inference only, scoped by allowlist, budget and RPM limit |
 
 Virtual keys are random `sk-<24 hex>` values held in the in-memory `KeyStore`.
